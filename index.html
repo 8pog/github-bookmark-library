@@ -10,8 +10,9 @@
 .intro{padding:52px 0 32px}h1{font-size:clamp(2.8rem,7vw,5rem);margin:0;letter-spacing:-.055em}h1 bdi{color:var(--accent)}p{line-height:1.65;color:var(--muted);margin:.55rem 0}.controls{display:flex;flex-wrap:wrap;gap:12px}input,select{font:inherit;color:inherit;background:#1d2620;border:1px solid #45584a;border-radius:12px;padding:12px 16px;min-width:0}input{flex:1 1 250px}select{flex:0 1 170px}#count{margin:20px 0}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;padding-bottom:40px}
 article{background:#19201b;border:1px solid #344338;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}figure{margin:0;aspect-ratio:2.04;position:relative;background:hsl(var(--hue) 33% 25%);display:grid;place-items:center;border-bottom:1px solid #344338}figure img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}figure span{display:grid;place-items:center;border:1px solid #ffffff52;border-radius:16px;width:64px;aspect-ratio:1;font-size:1.65rem;color:#fff}section.card{padding:16px 18px 18px;display:flex;flex:1;flex-direction:column}.tag{font-size:.85rem;color:var(--accent)}h2{font-size:1.2rem;margin:.45rem 0 .15rem;overflow-wrap:anywhere;text-align:right}.owner{color:var(--muted);font-size:.85rem;text-align:right}.card p{flex:1}.card a{color:var(--accent);width:fit-content;margin-top:10px;text-underline-offset:4px}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .masthead{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}.masthead nav{display:flex;gap:8px;flex-wrap:wrap}.masthead a{display:inline-block;padding:7px 13px;border:1px solid #45584a;border-radius:99px;color:var(--accent);text-decoration:none;font-size:.9rem}.masthead a:hover{background:#273822}.masthead span{color:var(--muted);font-size:.9rem}
+.visit-counter{display:inline-flex;align-items:center;gap:8px;margin-inline-start:auto;color:var(--muted);font-size:.9rem}.visit-counter img{display:block;height:24px;width:auto}.visit-counter [hidden]{display:none}
 </style>
-<header><div class="masthead"><nav aria-label="حسابات صاحب المكتبة"><a href="https://x.com/_8pog" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/_8pog/" target="_blank" rel="noopener noreferrer">إنستغرام</a></nav><span>من اختيار NAR</span></div></header>
+<header><div class="masthead"><nav aria-label="حسابات صاحب المكتبة"><a href="https://x.com/_8pog" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/_8pog/" target="_blank" rel="noopener noreferrer">إنستغرام</a></nav><span>من اختيار NAR</span><span class="visit-counter"><span>زيارات المكتبة</span><img id="visit-badge" alt="إجمالي زيارات المكتبة" referrerpolicy="no-referrer" hidden><span id="visit-unavailable">…</span></span></div></header>
 <main>
 <div class="intro"><h1>مكتبة <bdi>GitHub</bdi></h1><p>تصفّح مشاريع وأدوات مفتوحة المصدر واعرف وظيفة كل مشروع قبل فتحه على GitHub.</p></div>
 <div class="controls"><input id="search" type="search" aria-label="ابحث عن مشروع" placeholder="ابحث بالاسم أو الوصف"><select id="category" aria-label="التصنيف"><option value="">كل التصنيفات</option></select></div>
@@ -20,6 +21,11 @@ article{background:#19201b;border:1px solid #344338;border-radius:16px;overflow:
 </main>
 <script type="module">
 const search=document.querySelector('#search'), category=document.querySelector('#category'), grid=document.querySelector('#grid'), count=document.querySelector('#count');
+const visitBadge=document.querySelector('#visit-badge');
+const visitUnavailable=document.querySelector('#visit-unavailable');
+visitBadge.addEventListener('load',()=>{visitBadge.hidden=false;visitUnavailable.hidden=true;},{once:true});
+visitBadge.addEventListener('error',()=>{visitUnavailable.textContent='غير متاح حالياً';},{once:true});
+visitBadge.src='https://laobi.icu/badge?page_id=8pog.github-bookmark-library.pages&left_text=Visits&left_color=%2327322a&right_color=%23375426&height=24&radius=5';
 const icons={'اكتشاف':'⌕','أنظمة':'◈','وسائط':'▶','نوافذ':'▦','إنتاجية':'✓','النظام':'⚙','ألعاب':'✦','ذكاء اصطناعي':'✧','تطوير':'⌘'};
 function card({path,group,description}){
   const [owner,name]=path.split('/');
