@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="دليل شخصي لمشاريع GitHub من العلامات المرجعية في X">
+<title>مكتبة GitHub</title>
+<style>
+:root{color-scheme:dark;font:17px system-ui,sans-serif;background:#101412;color:#f2f5ed;--accent:#c7f87e;--muted:#b3bfb4}
+*{box-sizing:border-box}body{margin:0}main,header div{width:min(1200px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid #344338}header div{padding:18px 0;color:var(--accent);font-weight:700}
+.intro{padding:52px 0 32px}h1{font-size:clamp(2.8rem,7vw,5rem);margin:0;letter-spacing:-.055em}h1 bdi{color:var(--accent)}p{line-height:1.65;color:var(--muted);margin:.55rem 0}.controls{display:flex;flex-wrap:wrap;gap:12px}input,select{font:inherit;color:inherit;background:#1d2620;border:1px solid #45584a;border-radius:12px;padding:12px 16px;min-width:0}input{flex:1 1 250px}select{flex:0 1 170px}#count{margin:20px 0}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;padding-bottom:40px}
+article{background:#19201b;border:1px solid #344338;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}figure{margin:0;aspect-ratio:2.04;position:relative;background:hsl(var(--hue) 33% 25%);display:grid;place-items:center;border-bottom:1px solid #344338}figure img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}figure span{display:grid;place-items:center;border:1px solid #ffffff52;border-radius:16px;width:64px;aspect-ratio:1;font-size:1.65rem;color:#fff}section.card{padding:16px 18px 18px;display:flex;flex:1;flex-direction:column}.tag{font-size:.85rem;color:var(--accent)}h2{font-size:1.2rem;margin:.45rem 0 .15rem;overflow-wrap:anywhere;text-align:right}.owner{color:var(--muted);font-size:.85rem;text-align:right}.card p{flex:1}.card a{color:var(--accent);width:fit-content;margin-top:10px;text-underline-offset:4px}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+<header><div>محفوظاتي من X</div></header>
+<main>
+<div class="intro"><h1>مكتبة <bdi>GitHub</bdi></h1><p>مشاريع وأدوات مفتوحة المصدر جمعتها من العلامات المرجعية.</p></div>
+<div class="controls"><input id="search" type="search" aria-label="ابحث عن مشروع" placeholder="ابحث بالاسم أو الوصف"><select id="category" aria-label="التصنيف"><option value="">كل التصنيفات</option></select></div>
+<p id="count" role="status">جارٍ تحميل المشاريع…</p>
+<div id="grid"></div>
+</main>
+<script type="module">
+const search=document.querySelector('#search'), category=document.querySelector('#category'), grid=document.querySelector('#grid'), count=document.querySelector('#count');
+const icons={'اكتشاف':'⌕','أنظمة':'◈','وسائط':'▶','نوافذ':'▦','إنتاجية':'✓','النظام':'⚙','تطوير':'⌘'};
+function card({path,group,description}){
+  const [owner,name]=path.split('/');
+  const el=document.createElement('article');
+  el.innerHTML='<figure><span aria-hidden="true"></span><img alt="" loading="lazy" referrerpolicy="no-referrer"></figure><section class="card"><small class="tag"></small><h2 dir="ltr"></h2><div class="owner" dir="ltr"></div><p></p><a target="_blank" rel="noopener noreferrer">فتح في GitHub</a></section>';
+  el.querySelector('figure').style.setProperty('--hue',([...name].reduce((sum,c)=>sum+c.codePointAt(0),0)%150)+75);
+  el.querySelector('figure span').textContent=icons[group];
+  const img=el.querySelector('img');
+  img.addEventListener('error',()=>img.remove(),{once:true});
+  img.src='https://opengraph.githubassets.com/bookmarks/'+owner+'/'+name;
+  el.querySelector('.tag').textContent=group;
+  el.querySelector('h2').textContent=name;
+  el.querySelector('.owner').textContent=owner;
+  el.querySelector('p').textContent=description;
+  el.querySelector('a').href='https://github.com/'+path;
+  return el;
+}
+try{
+  const projects=("komi-store/komi-store|اكتشاف|استكشاف الأدوات الرائجة والجديدة على GitHub.\nwinboat-org/winboat|أنظمة|تشغيل تطبيقات ويندوز في نوافذ مستقلة على لينكس.\nfaisalkindi/DLSS5oneclick/releases/tag/v0.6.0|وسائط|إصدار أداة تعدّل تأثيرات الإضاءة في ألعاب الكمبيوتر.\nrxhanson/Rectangle|نوافذ|ترتيب نوافذ ماك باختصارات لوحة المفاتيح.\np0deje/Maccy|إنتاجية|سجل للحافظة يمكن البحث فيه واستعادة النصوص المنسوخة منه.\nexelban/stats|النظام|عرض استهلاك الذاكرة والمعالج والشبكة في شريط القوائم.\ndwarvesf/hidden|النظام|طيّ الأيقونات الزائدة في شريط قوائم ماك.\niina/iina|وسائط|مشغل فيديو لماك يدعم صيغ وسائط متعددة.\ncodeforreal1/compressO|وسائط|ضغط الصور والفيديو محلياً.\nsyncthing/syncthing|إنتاجية|مزامنة الملفات مباشرة بين أجهزتك.\nobjective-see/LuLu|النظام|جدار حماية لماك لمراقبة اتصالات التطبيقات الصادرة.\nMonitorControl/MonitorControl|النظام|ضبط سطوع الشاشات الخارجية وصوتها.\naltic-dev/FluidVoice|إنتاجية|إملاء صوتي وتحويل الكلام إلى نص على الجهاز.\ntisfeng/Easydict|إنتاجية|ترجمة النص المحدد والبحث عن الكلمات.\nkyleneideck/BackgroundMusic|وسائط|ضبط مستوى الصوت لكل تطبيق على حدة.\nlwouis/alt-tab-macos|نوافذ|التبديل بين نوافذ ماك مع معاينة مصغرة.\nejbills/DockDoor|نوافذ|معاينة النوافذ من أيقونات التطبيقات في Dock.\nMrKai77/Loop|نوافذ|ترتيب النوافذ من قائمة دائرية.\nTheBoredTeam/boring.notch|النظام|إضافة عناصر تحكم بالوسائط إلى منطقة الكاميرا في شاشة ماك.\nsfsam/Itsycal|إنتاجية|تقويم مصغّر في شريط القوائم.\nleits/MeetingBar|إنتاجية|عرض الاجتماعات القادمة والانضمام إليها من شريط القوائم.\nClipy/Clipy|إنتاجية|حفظ سجل الحافظة واستخدام مقتطفات نصية متكررة.\nRanchero-Software/NetNewsWire|إنتاجية|متابعة المواقع والمدونات عبر خلاصات RSS.\njohnste/finicky|إنتاجية|تحديد المتصفح الذي يفتح الروابط حسب قواعد تختارها.\ncoteditor/CotEditor|تطوير|محرر نصوص أصلي وخفيف على ماك.\nsuperhighfives/pika|وسائط|التقاط لون من الشاشة ونسخ رمزه.\nsindresorhus/Gifski|وسائط|تحويل مقاطع الفيديو إلى صور GIF.\nlinearmouse/linearmouse|النظام|ضبط حركة الماوس واتجاه التمرير على ماك.\nalin23/Lunar|النظام|ضبط سطوع الشاشات الخارجية من ماك.\nJohnCoates/Aerial|وسائط|عرض لقطات جوية كشاشات توقف.\nsarensw/MacPacker|إنتاجية|تصفّح محتويات الأرشيفات المضغوطة.\nutmapp/UTM|أنظمة|تشغيل أنظمة مثل ويندوز ولينكس في أجهزة افتراضية على ماك.\nPlayCover/PlayCover|أنظمة|تشغيل تطبيقات وألعاب iPad على أجهزة ماك بمعالجات Apple.\nvorssaint/vorssaint-utils|النظام|أدوات للحافظة والصوت والنوافذ وتسجيل الشاشة في شريط القوائم.\nnikitabobko/AeroSpace|نوافذ|ترتيب نوافذ ماك تلقائياً بأسلوب التبليط.\nkoekeishiya/yabai|نوافذ|إدارة النوافذ ومساحات العمل على ماك.\nianyh/Amethyst|نوافذ|ترتيب النوافذ تلقائياً في تخطيطات متجاورة.\npqrs-org/Karabiner-Elements|النظام|إعادة تعيين مفاتيح لوحة المفاتيح على ماك.\nswiftbar/SwiftBar|النظام|عرض مخرجات السكربتات في شريط القوائم.\nFelixKratz/SketchyBar|النظام|تخصيص شريط الحالة على ماك.\ninsidegui/VirtualBuddy|أنظمة|تشغيل نسخ افتراضية من macOS على أجهزة Apple Silicon.\nninxsoft/Mist|أنظمة|تنزيل صور التثبيت الكاملة لنظام macOS.\nsveinbjornt/Sloth|النظام|عرض الملفات والاتصالات التي تستخدمها العمليات.\nghostty-org/ghostty|تطوير|محاكي طرفية يعمل على ماك ولينكس.\ngnachman/iTerm2|تطوير|طرفية لماك تدعم تقسيم النوافذ وتخصيص الجلسات.\nCodeEditApp/CodeEdit|تطوير|محرر أكواد مصمم لنظام macOS.").trim().split(/\r?\n/).map(line=>{
+    const [path,group,description]=line.split('|');
+    return {path,group,description};
+  });
+  for(const group of new Set(projects.map(p=>p.group))) category.add(new Option(group,group));
+  const entries=projects.map(project=>({project,element:card(project)}));
+  function render(){
+    const term=search.value.trim().toLowerCase();
+    const found=entries.filter(({project:p})=>(!category.value||p.group===category.value)&&[p.path,p.group,p.description].join(' ').toLowerCase().includes(term));
+    count.textContent=found.length?new Intl.NumberFormat('ar').format(found.length)+' من '+new Intl.NumberFormat('ar').format(projects.length)+' مشروع':'ما لقينا مشاريع بهذا البحث.';
+    grid.replaceChildren(...found.map(entry=>entry.element));
+  }
+  search.addEventListener('input',render);
+  category.addEventListener('change',render);
+  render();
+}catch{count.textContent='تعذّر تحميل المشاريع. جرّب تحديث الصفحة.';}
+</script>
+</html>
+
