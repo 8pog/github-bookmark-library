@@ -4,17 +4,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="مكتبة GitHub لمشاريع وأدوات مفتوحة المصدر من اختيار NAR">
 <title>مكتبة GitHub</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&display=swap">
 <style>
-:root{color-scheme:dark;font:17px system-ui,sans-serif;background:#101412;color:#f2f5ed;--accent:#c7f87e;--muted:#b3bfb4}
-*{box-sizing:border-box}body{margin:0}main,header div{width:min(1200px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid #344338}header div{padding:18px 0;color:var(--accent);font-weight:700}
-.intro{padding:52px 0 32px}h1{font-size:clamp(2.8rem,7vw,5rem);margin:0;letter-spacing:-.055em}h1 bdi{color:var(--accent)}p{line-height:1.65;color:var(--muted);margin:.55rem 0}.controls{display:flex;flex-wrap:wrap;gap:12px}input,select{font:inherit;color:inherit;background:#1d2620;border:1px solid #45584a;border-radius:12px;padding:12px 16px;min-width:0}input{flex:1 1 250px}select{flex:0 1 170px}#count{margin:20px 0}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;padding-bottom:40px}
-article{background:#19201b;border:1px solid #344338;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}figure{margin:0;aspect-ratio:2.04;position:relative;background:hsl(var(--hue) 33% 25%);display:grid;place-items:center;border-bottom:1px solid #344338}figure img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}figure span{display:grid;place-items:center;border:1px solid #ffffff52;border-radius:16px;width:64px;aspect-ratio:1;font-size:1.65rem;color:#fff}section.card{padding:16px 18px 18px;display:flex;flex:1;flex-direction:column}.tag{font-size:.85rem;color:var(--accent)}h2{font-size:1.2rem;margin:.45rem 0 .15rem;overflow-wrap:anywhere;text-align:right}.owner{color:var(--muted);font-size:.85rem;text-align:right}.card p{flex:1}.card a{color:var(--accent);width:fit-content;margin-top:10px;text-underline-offset:4px}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.masthead{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}.masthead nav{display:flex;gap:8px;flex-wrap:wrap}.masthead a{display:inline-block;padding:7px 13px;border:1px solid #45584a;border-radius:99px;color:var(--accent);text-decoration:none;font-size:.9rem}.masthead a:hover{background:#273822}.masthead span{color:var(--muted);font-size:.9rem}
+:root{color-scheme:dark;font:17px system-ui,sans-serif;background:#100f0e;color:#fff5eb;--accent:#ff9b52;--muted:#c9b9ad}
+*{box-sizing:border-box}body{margin:0}main,header div{width:min(1200px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid #3b2b23}header div{padding:18px 0;color:var(--accent);font-weight:700}
+.intro{padding:52px 0 32px}h1{font-size:clamp(2.8rem,7vw,5rem);margin:0;letter-spacing:-.055em}h1 bdi{color:var(--accent)}p{line-height:1.65;color:var(--muted);margin:.55rem 0}.controls{display:flex;flex-wrap:wrap;gap:12px}input,select{font:inherit;color:inherit;background:#201915;border:1px solid #624232;border-radius:12px;padding:12px 16px;min-width:0}input{flex:1 1 250px}select{flex:0 1 170px}#count{margin:20px 0}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;padding-bottom:40px}
+article{background:#1b1613;border:1px solid #3b2b23;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}figure{margin:0;aspect-ratio:2.04;position:relative;background:linear-gradient(135deg,#382115,#211714);display:grid;place-items:center;border-bottom:1px solid #3b2b23}figure img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}figure span{display:grid;place-items:center;border:1px solid #ffffff52;border-radius:16px;width:64px;aspect-ratio:1;font-size:1.65rem;color:#fff}section.card{padding:16px 18px 18px;display:flex;flex:1;flex-direction:column}.tag{font-size:.85rem;color:var(--accent)}h2{font-size:1.2rem;margin:.45rem 0 .15rem;overflow-wrap:anywhere;text-align:right}.owner{color:var(--muted);font-size:.85rem;text-align:right}.card p{flex:1}.card a{color:var(--accent);width:fit-content;margin-top:10px;text-underline-offset:4px}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.masthead{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}.masthead nav{display:flex;gap:8px;flex-wrap:wrap}.masthead a{display:inline-block;padding:7px 13px;border:1px solid #624232;border-radius:99px;color:var(--accent);text-decoration:none;font-size:.9rem}.masthead a:hover{background:#392419}.masthead span{color:var(--muted);font-size:.9rem}
 .visit-counter{display:inline-flex;align-items:center;gap:8px;margin-inline-start:auto;color:var(--muted);font-size:.9rem}.visit-counter img{display:block;height:24px;width:auto}.visit-counter [hidden]{display:none}
+.intro{text-align:center;padding:44px 0 36px;background:radial-gradient(ellipse at 50% 22%,#652a174d,transparent 65%)}
+.intro h1{font-size:clamp(2.1rem,5vw,3.6rem);letter-spacing:normal}
+.intro p{max-width:34rem;margin:.65rem auto 0}
+.nar-logo{display:grid;place-items:center;width:clamp(7rem,17vw,9rem);aspect-ratio:1;margin:0 auto 1.25rem;border:1px solid #965332;border-radius:30%;background:linear-gradient(160deg,#382117,#1a1310 75%);box-shadow:inset 0 1px 0 #ffb37e33,0 16px 50px #0008;transform:rotate(-7deg)}
+.nar-logo span{display:block;transform:rotate(7deg);font:700 clamp(3.65rem,10vw,5.15rem)/1.04 'Reem Kufi','Segoe UI',Tahoma,sans-serif;color:#ffa15c;text-shadow:0 3px 18px #f36e3b44}
 </style>
 <header><div class="masthead"><nav aria-label="حسابات صاحب المكتبة"><a href="https://x.com/_8pog" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/_8pog/" target="_blank" rel="noopener noreferrer">إنستغرام</a></nav><span>من اختيار NAR</span><span class="visit-counter"><span>زيارات المكتبة</span><img id="visit-badge" alt="إجمالي زيارات المكتبة" referrerpolicy="no-referrer" hidden><span id="visit-unavailable">…</span></span></div></header>
 <main>
-<div class="intro"><h1>مكتبة <bdi>GitHub</bdi></h1><p>تصفّح مشاريع وأدوات مفتوحة المصدر واعرف وظيفة كل مشروع قبل فتحه على GitHub.</p></div>
+<div class="intro"><div class="nar-logo" aria-label="شعار نار" role="img"><span aria-hidden="true">نار</span></div><h1>مكتبة <bdi>GitHub</bdi></h1><p>تصفّح مشاريع وأدوات مفتوحة المصدر واعرف وظيفة كل مشروع قبل فتحه على GitHub.</p></div>
 <div class="controls"><input id="search" type="search" aria-label="ابحث عن مشروع" placeholder="ابحث بالاسم أو الوصف"><select id="category" aria-label="التصنيف"><option value="">كل التصنيفات</option></select></div>
 <p id="count" role="status">جارٍ تحميل المشاريع…</p>
 <div id="grid"></div>
@@ -25,13 +31,12 @@ const visitBadge=document.querySelector('#visit-badge');
 const visitUnavailable=document.querySelector('#visit-unavailable');
 visitBadge.addEventListener('load',()=>{visitBadge.hidden=false;visitUnavailable.hidden=true;},{once:true});
 visitBadge.addEventListener('error',()=>{visitUnavailable.textContent='غير متاح حالياً';},{once:true});
-visitBadge.src='https://laobi.icu/badge?page_id=8pog.github-bookmark-library.pages&left_text=Visits&left_color=%2327322a&right_color=%23375426&height=24&radius=5';
+visitBadge.src='https://laobi.icu/badge?page_id=8pog.github-bookmark-library.pages&left_text=Visits&left_color=%232a211c&right_color=%23904118&height=24&radius=5';
 const icons={'اكتشاف':'⌕','أنظمة':'◈','وسائط':'▶','نوافذ':'▦','إنتاجية':'✓','النظام':'⚙','ألعاب':'✦','ذكاء اصطناعي':'✧','تطوير':'⌘'};
 function card({path,group,description}){
   const [owner,name]=path.split('/');
   const el=document.createElement('article');
   el.innerHTML='<figure><span aria-hidden="true"></span><img alt="" loading="lazy" referrerpolicy="no-referrer"></figure><section class="card"><small class="tag"></small><h2 dir="ltr"></h2><div class="owner" dir="ltr"></div><p></p><a target="_blank" rel="noopener noreferrer">فتح في GitHub</a></section>';
-  el.querySelector('figure').style.setProperty('--hue',([...name].reduce((sum,c)=>sum+c.codePointAt(0),0)%150)+75);
   el.querySelector('figure span').textContent=icons[group];
   const img=el.querySelector('img');
   img.addEventListener('error',()=>img.remove(),{once:true});
