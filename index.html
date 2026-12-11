@@ -17,6 +17,17 @@ article{background:#1b1613;border:1px solid #3b2b23;border-radius:16px;overflow:
 .intro p{max-width:34rem;margin:.65rem auto 0}
 .nar-logo{display:grid;place-items:center;width:clamp(7rem,17vw,9rem);aspect-ratio:1;margin:0 auto 1.25rem;border:1px solid #965332;border-radius:30%;background:linear-gradient(160deg,#382117,#1a1310 75%);box-shadow:inset 0 1px 0 #ffb37e33,0 16px 50px #0008;transform:rotate(-7deg)}
 .nar-logo span{display:block;transform:rotate(7deg);font:700 clamp(2.15rem,5.5vw,2.95rem)/1.04 'Reem Kufi','Segoe UI',Tahoma,sans-serif;color:#ffa15c;text-shadow:0 3px 18px #f36e3b44}
+
+.embers { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:2; }
+.embers i { display:none; position:absolute; left:var(--x); top:var(--y); width:3px; height:3px; border-radius:50%; background:var(--accent); box-shadow:0 0 6px #ff8f43; }
+@media (prefers-reduced-motion:no-preference) {
+  .embers i { display:block; animation:ember-rise var(--period) var(--delay) linear infinite; }
+  @keyframes ember-rise { from {opacity:0;transform:translate(0,36px)} 20%,70% {opacity:.45} to {opacity:0;transform:translate(22px,-78px)} }
+  #grid .in-view { animation:card-arrive .46s cubic-bezier(.2,.72,.25,1) var(--stagger,0ms) backwards; }
+  @keyframes card-arrive { from {opacity:.32;transform:translateY(var(--entry,14px))} to {opacity:1;transform:translateY(0)} }
+  @media (hover:hover) { article { transition:border-color .2s,translate .2s; } article:hover {border-color:#975b38;translate:0 -2px} }
+  @media (max-width:650px) { .embers i:nth-child(n+8) {display:none} }
+}
 </style>
 <header><div class="masthead"><nav aria-label="حسابات صاحب المكتبة"><a href="https://x.com/_8pog" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/_8pog/" target="_blank" rel="noopener noreferrer">إنستغرام</a><a href="https://8pog.github.io/nar-portfolio/">موقع NAR الشخصي</a></nav><span class="visit-counter"><span>زيارات المكتبة</span><img id="visit-badge" alt="إجمالي زيارات المكتبة" referrerpolicy="no-referrer" hidden><span id="visit-unavailable">…</span></span></div></header>
 <main>
@@ -33,6 +44,26 @@ visitBadge.addEventListener('load',()=>{visitBadge.hidden=false;visitUnavailable
 visitBadge.addEventListener('error',()=>{visitUnavailable.textContent='غير متاح حالياً';},{once:true});
 visitBadge.src='https://laobi.icu/badge?page_id=8pog.github-bookmark-library.pages&left_text=Visits&left_color=%232a211c&right_color=%23904118&height=24&radius=5';
 const icons={'اكتشاف':'⌕','أنظمة':'◈','وسائط':'▶','نوافذ':'▦','إنتاجية':'✓','النظام':'⚙','ألعاب':'✦','ذكاء اصطناعي':'✧','تطوير':'⌘'};
+const embers = document.createElement('div');
+embers.className = 'embers';
+embers.setAttribute('aria-hidden', 'true');
+for (let i = 0; i < 18; i++) {
+  const spark = document.createElement('i');
+  spark.style.setProperty('--x', ((i * 37 + 3) % 100) + '%');
+  spark.style.setProperty('--y', ((i * 61 + 9) % 100) + '%');
+  spark.style.setProperty('--period', (5 + i % 5) + 's');
+  spark.style.setProperty('--delay', (-i * 1.37) + 's');
+  embers.append(spark);
+}
+document.body.append(embers);
+const cardObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) {
+      entry.target.style.setProperty('--entry', entry.boundingClientRect.bottom <= 0 ? '-14px' : '14px');
+    }
+    entry.target.classList.toggle('in-view', entry.isIntersecting);
+  }
+}) : null;
 function card({path,group,description}){
   const [owner,name]=path.split('/');
   const el=document.createElement('article');
@@ -59,7 +90,13 @@ try{
     const term=search.value.trim().toLowerCase();
     const found=entries.filter(({project:p})=>(!category.value||p.group===category.value)&&[p.path,p.group,p.description].join(' ').toLowerCase().includes(term));
     count.textContent=found.length?new Intl.NumberFormat('ar').format(found.length)+' من '+new Intl.NumberFormat('ar').format(projects.length)+' مشروع':'ما لقينا مشاريع بهذا البحث.';
+    cardObserver?.disconnect();
     grid.replaceChildren(...found.map(entry=>entry.element));
+    found.forEach(({element}, index) => {
+      element.classList.remove('in-view');
+      element.style.setProperty('--stagger', (index % 3 * 45) + 'ms');
+      cardObserver?.observe(element);
+    });
   }
   search.addEventListener('input',render);
   category.addEventListener('change',render);
