@@ -4,38 +4,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="مكتبة GitHub لمشاريع وأدوات مفتوحة المصدر من اختيار NAR">
 <title>مكتبة GitHub</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&display=swap">
-<style>
-:root{color-scheme:dark;font:17px system-ui,sans-serif;background:#100f0e;color:#fff5eb;--accent:#ff9b52;--muted:#c9b9ad}
-*{box-sizing:border-box}body{margin:0}main,header div{width:min(1200px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid #3b2b23}header div{padding:18px 0;color:var(--accent);font-weight:700}
-.intro{padding:52px 0 32px}h1{font-size:clamp(2.8rem,7vw,5rem);margin:0;letter-spacing:-.055em}h1 bdi{color:var(--accent)}p{line-height:1.65;color:var(--muted);margin:.55rem 0}.controls{display:flex;flex-wrap:wrap;gap:12px}input,select{font:inherit;color:inherit;background:#201915;border:1px solid #624232;border-radius:12px;padding:12px 16px;min-width:0}input{flex:1 1 250px}select{flex:0 1 170px}#count{margin:20px 0}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;padding-bottom:40px}
-article{background:#1b1613;border:1px solid #3b2b23;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}figure{margin:0;aspect-ratio:2.04;position:relative;background:linear-gradient(135deg,#382115,#211714);display:grid;place-items:center;border-bottom:1px solid #3b2b23}figure img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}figure span{display:grid;place-items:center;border:1px solid #ffffff52;border-radius:16px;width:64px;aspect-ratio:1;font-size:1.65rem;color:#fff}section.card{padding:16px 18px 18px;display:flex;flex:1;flex-direction:column}.tag{font-size:.85rem;color:var(--accent)}h2{font-size:1.2rem;margin:.45rem 0 .15rem;overflow-wrap:anywhere;text-align:right}.owner{color:var(--muted);font-size:.85rem;text-align:right}.card p{flex:1}.card a{color:var(--accent);width:fit-content;margin-top:10px;text-underline-offset:4px}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.masthead{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}.masthead nav{display:flex;gap:8px;flex-wrap:wrap}.masthead a{display:inline-block;padding:7px 13px;border:1px solid #624232;border-radius:99px;color:var(--accent);text-decoration:none;font-size:.9rem}.masthead a:hover{background:#392419}.masthead span{color:var(--muted);font-size:.9rem}
-.visit-counter{display:inline-flex;align-items:center;gap:8px;margin-inline-start:auto;color:var(--muted);font-size:.9rem}.visit-counter img{display:block;height:24px;width:auto}.visit-counter [hidden]{display:none}
-.intro{text-align:center;padding:44px 0 36px;background:radial-gradient(ellipse at 50% 22%,#652a174d,transparent 65%)}
-.intro h1{font-size:clamp(2.1rem,5vw,3.6rem);letter-spacing:normal}
-.intro p{max-width:34rem;margin:.65rem auto 0}
-.nar-logo{display:grid;place-items:center;width:clamp(7rem,17vw,9rem);aspect-ratio:1;margin:0 auto 1.25rem;border:1px solid #965332;border-radius:30%;background:linear-gradient(160deg,#382117,#1a1310 75%);box-shadow:inset 0 1px 0 #ffb37e33,0 16px 50px #0008;transform:rotate(-7deg)}
-.nar-logo span{display:block;transform:rotate(7deg);font:700 clamp(2.15rem,5.5vw,2.95rem)/1.04 'Reem Kufi','Segoe UI',Tahoma,sans-serif;color:#ffa15c;text-shadow:0 3px 18px #f36e3b44}
-
-.embers { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:2; }
-.embers i { display:none; position:absolute; left:var(--x); top:var(--y); width:3px; height:3px; border-radius:50%; background:var(--accent); box-shadow:0 0 6px #ff8f43; }
-@media (prefers-reduced-motion:no-preference) {
-  .embers i { display:block; animation:ember-rise var(--period) var(--delay) linear infinite; }
-  @keyframes ember-rise { from {opacity:0;transform:translate(0,36px)} 20%,70% {opacity:.45} to {opacity:0;transform:translate(22px,-78px)} }
-  #grid .in-view { animation:card-arrive .46s cubic-bezier(.2,.72,.25,1) var(--stagger,0ms) backwards; }
-  @keyframes card-arrive { from {opacity:.32;transform:translateY(var(--entry,14px))} to {opacity:1;transform:translateY(0)} }
-  @media (hover:hover) { article { transition:border-color .2s,translate .2s; } article:hover {border-color:#975b38;translate:0 -2px} }
-  @media (max-width:650px) { .embers i:nth-child(n+8) {display:none} }
-}
-#lang-toggle{font:inherit;font-size:.9rem;color:var(--accent);background:transparent;border:1px solid #624232;border-radius:99px;min-height:44px;padding:6px 14px;cursor:pointer} html[lang="en"] :is(h2,.owner){text-align:left}.masthead .discord-handle{display:inline-flex;align-items:center;gap:.25em;padding:7px 13px;border:1px solid #624232;border-radius:99px;color:var(--accent)}</style>
-<header><div class="masthead"><nav aria-label="حسابات صاحب المكتبة"><a href="https://x.com/_8pog" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/_8pog/" target="_blank" rel="noopener noreferrer">إنستغرام</a><a href="https://8pog.github.io/nar-portfolio/">موقع NAR الشخصي</a><span class="discord-handle" dir="ltr">Discord · <bdi>8pog</bdi></span></nav><button type="button" id="lang-toggle" lang="en">English</button><span class="visit-counter"><span>زيارات المكتبة</span><img id="visit-badge" alt="إجمالي زيارات المكتبة" referrerpolicy="no-referrer" hidden><span id="visit-unavailable">…</span></span></div></header>
+<link rel="icon" href="icon.png"><style>
+@font-face{font-family:Space;src:url(space-grotesk.woff2);font-weight:300 700;font-display:swap}
+@font-face{font-family:Alex;src:url(alexandria.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Poster;src:url(anton.woff2);font-display:swap}
+:root{color-scheme:dark;--fire:#ff6500;--accent:#ff7a18;--line:#323232;--muted:#bdbdbd;--width:min(87.2%,1520px);font:500 16px/1.65 Space,Alex,sans-serif;background:#080808;color:#f5f5f5}
+*{box-sizing:border-box}body,p,h1,h2,figure{margin:0}a,button{color:inherit;text-decoration:none;cursor:pointer;transition:.2s}button,input,select{font:inherit;color:inherit}a:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header{border-bottom:1px solid var(--line)}
+.masthead,.intro>div,.controls,#grid,#count,footer{width:var(--width);margin:auto}
+.masthead,.masthead nav,.visit-counter,.controls,footer,.intro small,.tag{display:flex;align-items:center}
+.masthead{height:82px;gap:24px}.masthead nav{gap:24px;font-size:14px;margin-inline-end:auto}
+.nar-logo img{width:90px;display:block}.visit-counter{gap:10px;font-size:12px;color:var(--muted)}.visit-counter img{height:24px}
+#lang-toggle{margin-inline-start:auto;background:#111;border:1px solid #444;border-radius:40px;padding:9px 20px;font-size:14px}
+.intro{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);background:black}
+.intro:before{position:absolute;content:'';inset:0;background:linear-gradient(90deg,#060606 3%,#060606ae 36%,transparent 61%),url(eclipse.webp) center 40%/cover no-repeat;z-index:-1}
+[dir=rtl] .intro:before{transform:scaleX(-1)}
+.intro>div{padding:clamp(42px,5vw,80px) 0 clamp(72px,7vw,110px)}
+.intro small{gap:12px;color:var(--accent);letter-spacing:.16em;font-size:12px;font-weight:700;text-transform:uppercase}
+.intro small:before{content:'';width:37px;height:2px;background:currentColor}
+:lang(ar){letter-spacing:normal!important}
+h1{font:400 clamp(56px,7.8vw,140px)/1.25 Poster,sans-serif;text-transform:uppercase;margin:15px 0}
+[dir=rtl] h1{font:800 clamp(48px,6vw,104px)/1.45 Alex,sans-serif}
+h1 bdi{font:400 1.12em/1.2 Poster,sans-serif;color:var(--fire);display:inline-block;vertical-align:baseline}
+.intro p{color:#ddd;max-width:min(46%,540px);font-size:clamp(16px,1.3vw,22px);line-height:1.85}
+.controls{position:relative;margin-top:-33px;gap:10px;padding:10px 14px 10px 22px;min-height:66px;border:1px solid #414141;border-radius:40px;background:#151515;box-shadow:0 10px 24px #0004}
+.controls svg{width:22px;color:var(--accent)}.controls input{background:transparent;width:0;flex:1;padding:8px 12px;border:none;border-radius:40px}
+.controls input::placeholder{color:#ababab}.controls select{cursor:pointer;background:#252525;color:white;padding:8px 22px;border-radius:36px;border:1px solid #444;max-width:45%}
+#count{color:var(--muted);font-size:14px;padding:30px 0 20px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+article{background:#111;border:1px solid #303030;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+article:hover{border-color:#a64d18}
+figure{aspect-ratio:2.35;position:relative;background:#080808;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+figure span{font-size:3.5rem;color:var(--fire);z-index:1;line-height:1;filter:drop-shadow(0 4px 16px #000)}
+figure:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,#090909 12%,#0a0a0ad4 53%,#100800ad),url(eclipse.webp) center 76%/cover}
+figure:after{content:'NAR / '+attr(data-tag);position:absolute;top:15px;left:18px;font:600 11px Space,Alex,sans-serif;color:#ccc;letter-spacing:1px}
+figure:after{content:attr(data-tag)}
+figure img{z-index:2}
+figure:hover img{opacity:1}
+figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}article:hover figure img{transform:scale(1.04)}
+.card{padding:clamp(18px,2vw,32px);display:flex;flex-direction:column;flex:1;min-width:0;overflow-wrap:anywhere}
+.tag{gap:8px;color:var(--accent);font-size:.8rem}.tag:before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%}
+h2{font-size:clamp(21px,2.1vw,34px);margin:12px 0 0;line-height:1.25}
+[dir=rtl] h2,[dir=rtl] .owner{text-align:right}
+.owner{font-size:.88rem;color:#aaa}.card p{color:var(--muted);font-size:15px;line-height:1.85;margin:18px 0 26px}
+.card a{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.card a:after{content:'↗';color:var(--accent);font-size:24px;line-height:1}
+footer{justify-content:space-between;padding:44px 0;margin-top:55px;border-top:1px solid var(--line);color:var(--muted)}
+.embers{position:absolute;inset:0;pointer-events:none;overflow:hidden}.embers i{position:absolute;width:2px;height:2px;left:var(--x);top:var(--y);background:var(--fire)}
+@media(prefers-reduced-motion:no-preference){.embers i{animation:rise var(--period) var(--delay) linear infinite}@keyframes rise{from{opacity:0;transform:translateY(22px)}50%{opacity:1}to{opacity:0;transform:translateY(-80px)}}article.in-view{animation:arrive .38s var(--stagger) both}@keyframes arrive{from{transform:translateY(8px);opacity:.45}}}
+@media(max-width:960px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.masthead{gap:15px}.masthead nav{gap:14px}.visit-counter>span:first-child{display:none}.intro p{max-width:55%}.intro:before{background-position:63% center}}
+@media(max-width:760px){.masthead{height:auto;padding-block:15px;flex-wrap:wrap;gap:12px}.masthead nav{order:4;flex-basis:100%;justify-content:space-between;gap:6px;font-size:12px;flex-wrap:wrap}.nar-logo img{width:70px}#lang-toggle{padding:7px 14px;font-size:13px}.intro:before{background:linear-gradient(0deg,#080808 0%,#080808d9 30%,transparent 76%),url(mobile.webp) center 28%/cover}.intro>div{padding:52vw 0 60px}.intro p{max-width:100%;font-size:14px}h1,[dir=rtl] h1{font-size:10.4vw;margin:8px 0}.controls{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:10px 14px;border-radius:20px;font-size:14px}.controls input{width:100%;min-width:0}.controls select{grid-column:1/-1;max-width:100%;width:100%;padding:10px}#count{padding:20px 0 15px}}
+@media(max-width:600px){#grid{grid-template-columns:minmax(0,1fr)}.card{padding:22px}}
+</style>
+<header><div class="masthead"><a class="nar-logo" href="https://nar.best/"><img src="logo.png" alt="NAR"></a><nav aria-label="حسابات صاحب المكتبة"><a href="https://x.com/_8pog" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/_8pog/" target="_blank" rel="noopener noreferrer">إنستغرام</a><a href="https://nar.best/">موقع NAR الشخصي</a><span class="discord-handle" dir="ltr">Discord · <bdi>8pog</bdi></span></nav><button type="button" id="lang-toggle" lang="en">English</button><span class="visit-counter"><span>زيارات المكتبة</span><img id="visit-badge" alt="إجمالي زيارات المكتبة" referrerpolicy="no-referrer" hidden><span id="visit-unavailable">…</span></span></div></header>
 <main>
-<div class="intro"><div class="nar-logo" aria-label="شعار NAR" role="img"><span dir="ltr" aria-hidden="true">NAR</span></div><h1>مكتبة <bdi>GitHub</bdi></h1><p>تصفّح مشاريع وأدوات مفتوحة المصدر واعرف وظيفة كل مشروع قبل فتحه على GitHub.</p></div>
-<div class="controls"><input id="search" type="search" aria-label="ابحث عن مشروع" placeholder="ابحث بالاسم أو الوصف"><select id="category" aria-label="التصنيف"><option value="">كل التصنيفات</option></select></div>
+<section class="intro"><div><small>مختارات نار</small><h1>مكتبة <bdi>GitHub</bdi></h1><p></p></div></section><div class="controls"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><input id="search" type="search" aria-label="ابحث عن مشروع" placeholder="ابحث بالاسم أو الوصف"><select id="category" aria-label="التصنيف"><option value="">كل التصنيفات</option></select></div>
 <p id="count" role="status">جارٍ تحميل المشاريع…</p>
 <div id="grid"></div>
-</main>
+</main><footer><a href="https://nar.best/">NAR ↗</a><small dir="ltr">© 2026 ABU NAR</small></footer>
 <script type="module">
 const search=document.querySelector('#search'), category=document.querySelector('#category'), grid=document.querySelector('#grid'), count=document.querySelector('#count');
 const languageButton=document.querySelector('#lang-toggle');
@@ -46,7 +73,7 @@ const visitBadge=document.querySelector('#visit-badge');
 const visitUnavailable=document.querySelector('#visit-unavailable');
 visitBadge.addEventListener('load',()=>{visitBadge.hidden=false;visitUnavailable.hidden=true;},{once:true});
 visitBadge.addEventListener('error',()=>{visitUnavailable.textContent=english?'Unavailable':'غير متاح حالياً';},{once:true});
-visitBadge.src='https://laobi.icu/badge?page_id=8pog.github-bookmark-library.pages&left_text=Visits&left_color=%232a211c&right_color=%23904118&height=24&radius=5';
+visitBadge.src='https://laobi.icu/badge?page_id=8pog.github-bookmark-library.pages&left_text=Visits&left_color=%231d1d1d&right_color=%23b44300&height=24&radius=8'+(location.hostname==='8pog.github.io'?'':'&query_only=true');
 const icons={'اكتشاف':'⌕','أنظمة':'◈','وسائط':'▶','نوافذ':'▦','إنتاجية':'✓','النظام':'⚙','ألعاب':'✦','ذكاء اصطناعي':'✧','تطوير':'⌘'};
 const embers = document.createElement('div');
 embers.className = 'embers';
@@ -59,7 +86,7 @@ for (let i = 0; i < 18; i++) {
   spark.style.setProperty('--delay', (-i * 1.37) + 's');
   embers.append(spark);
 }
-document.body.append(embers);
+document.querySelector('.intro').append(embers);
 const cardObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) {
@@ -72,7 +99,7 @@ function card({path,group,description}){
   const [owner,name]=path.split('/');
   const el=document.createElement('article');
   el.innerHTML='<figure><span aria-hidden="true"></span><img alt="" loading="lazy" referrerpolicy="no-referrer"></figure><section class="card"><small class="tag"></small><h2 dir="ltr"></h2><div class="owner" dir="ltr"></div><p></p><a target="_blank" rel="noopener noreferrer">فتح في GitHub</a></section>';
-  el.querySelector('figure span').textContent=icons[group];
+  el.querySelector('figure span').textContent=icons[group];el.querySelector('figure').dataset.tag='NAR / '+owner.toUpperCase();
   const img=el.querySelector('img');
   img.addEventListener('error',()=>img.remove(),{once:true});
   img.src='https://opengraph.githubassets.com/bookmarks/'+owner+'/'+name;
@@ -107,13 +134,13 @@ try{
     const choose=(ar,en)=>english?en:ar;
     const root=document.documentElement;
     root.lang=english?'en':'ar'; root.dir=english?'ltr':'rtl';
-    document.title=choose('مكتبة GitHub','GitHub Library');
+    document.querySelector('.intro small').textContent=choose('مختارات نار','Curated by NAR');document.title=choose('مكتبة GitHub','GitHub Library');
     document.querySelector('h1').innerHTML=choose('مكتبة <bdi>GitHub</bdi>','<bdi>GitHub</bdi> Library');
     document.querySelector('.intro p').textContent=choose('تصفّح مشاريع وأدوات مفتوحة المصدر واعرف وظيفة كل مشروع قبل فتحه على GitHub.','Browse open-source projects and tools. See what each one does before opening it on GitHub.');
     document.querySelector('.nar-logo').setAttribute('aria-label',choose('شعار NAR','NAR logo'));
     document.querySelector('.masthead nav').setAttribute('aria-label',choose('حسابات صاحب المكتبة','Curator links'));
     document.querySelector('a[href*="instagram.com"]').textContent=choose('إنستغرام','Instagram');
-    document.querySelector('a[href*="nar-portfolio"]').textContent=choose('موقع NAR الشخصي','NAR portfolio');
+    document.querySelector('.masthead nav a[href*="nar.best"]').textContent=choose('موقع NAR الشخصي','NAR portfolio');
     document.querySelector('.visit-counter > span').textContent=choose('زيارات المكتبة','Library visits');
     visitBadge.alt=choose('إجمالي زيارات المكتبة','Total library visits');
     if(visitUnavailable.textContent!=='…') visitUnavailable.textContent=choose('غير متاح حالياً','Unavailable');
